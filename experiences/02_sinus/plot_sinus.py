@@ -1,11 +1,11 @@
 """Trace resultats_sinus.csv : vraie valeur vs prédiction (haut) et erreur glissante (bas).
-Usage (sur le PC) : python plot_sinus.py [fichier.csv]  -> affiche le graphe et enregistre plot_sinus.png"""
+Usage (sur le PC) : python plot_sinus.py [fichier.csv]  -> affiche le graphe et enregistre resultats/plot_sinus.png"""
 import csv, os, sys
 import matplotlib.pyplot as plt
 
 here = os.path.dirname(os.path.abspath(__file__))
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-fichier = args[0] if args else os.path.join(here, "resultats_sinus.csv")
+fichier = args[0] if args else os.path.join(here, "resultats", "resultats_sinus.csv")
 T_CHANGEMENT = 15.0  # s, changement de fréquence du sinus
 
 t, vrai, pred, err = [], [], [], []
@@ -31,7 +31,7 @@ for ax in (ax1, ax2):
     ax.grid(alpha=0.3)
 ax1.text(T_CHANGEMENT, ax1.get_ylim()[1], " changement de fréquence", va="top", color="gray")
 fig.tight_layout()
-sortie = os.path.join(here, "plot_sinus.png")
+sortie = os.path.join(here, "resultats", "plot_sinus.png")
 fig.savefig(sortie, dpi=150)
 print(f"{len(t)} points tracés, image enregistrée : {sortie}")
 if "--no-show" not in sys.argv:

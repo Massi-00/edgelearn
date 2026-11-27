@@ -2,7 +2,7 @@
 Clears the executable flag of PT_GNU_STACK in every ELF (needed for OpenBLAS on recent glibc)."""
 import os, io, tarfile, struct, glob
 
-here = os.path.dirname(os.path.abspath(__file__))
+here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cache")  # debs, Packages.xz, archive
 
 def ar_members(path):
     data = open(path, "rb").read()

@@ -8,7 +8,7 @@ SKIP = {"libc6", "libgcc-s1", "libstdc++6", "libcrypt1", "debconf", "dpkg", "tzd
         "media-types", "mailcap", "mime-support", "libopenblas0", "init-system-helpers",
         "debconf-2.0", "readline-common", "libpython3.11-testsuite", "python3.11-venv"}
 
-here = os.path.dirname(os.path.abspath(__file__))
+here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cache")  # debs, Packages.xz, archive
 pk = {}
 cur = {}
 for line in lzma.open(os.path.join(here, "Packages.xz"), "rt", encoding="utf-8"):

@@ -1,0 +1,44 @@
+AIDE-MEMOIRE - commandes a taper dans PowerShell sur le PC
+(sauf mention "sur la carte")
+=============================================================
+
+0) Aller dans le dossier du projet (a faire en premier)
+   cd "C:\Users\Juan Jose HM\Desktop\Massi\HEPIA 3\Projet de Bachelor\Claude\sama7_py311"
+
+1) Se connecter a la carte
+   ssh sama7
+   -> le prompt devient [root@sama7 ~]$ : tu es SUR LA CARTE (les chemins Windows n'existent plus)
+   -> taper  exit  pour revenir sur le PC
+
+   Sur la carte :
+   . /data/py311/activate                       activer Python 3.11 + River
+   cd /data/edgelearn/experiences/02_sinus      dossier d'une experience
+   python test_river_sinus.py                   lancer
+   deactivate                                   revenir au Python du systeme
+
+2) Envoyer le code du PC vers la carte
+   scp -r experiences sama7:/data/edgelearn/
+
+3) Lancer une experience sur la carte sans ouvrir de session (depuis le PC)
+   ssh sama7 ". /data/py311/activate && cd /data/edgelearn/experiences/02_sinus && python test_river_sinus.py"
+
+4) Recuperer les resultats sur le PC
+   scp sama7:/data/edgelearn/experiences/02_sinus/resultats/resultats_sinus.csv experiences/02_sinus/resultats/
+
+5) Tracer sur le PC (utiliser "py", pas "python")
+   py experiences/02_sinus/plot_sinus.py
+   Installer un paquet sur le PC : py -m pip install nom_du_paquet
+
+6) GitHub
+   git add -A
+   git commit -m "message"
+   git push
+
+   Recuperer un fichier depuis GitHub sur la carte (seulement si la carte est branchee
+   sur le reseau de l'ecole, donc avec internet) :
+   wget -O /data/edgelearn/experiences/01_test_river/test_river.py https://raw.githubusercontent.com/Massi-00/edgelearn/main/experiences/01_test_river/test_river.py
+
+7) WinSCP (glisser-deposer de fichiers)
+   Protocole SFTP, hote 169.254.50.2, utilisateur root, pas de mot de passe.
+   Avance > SSH > Authentification > fichier de cle : C:\Users\Juan Jose HM\.ssh\id_ed25519_sama7
+   (accepter la conversion en .ppk)

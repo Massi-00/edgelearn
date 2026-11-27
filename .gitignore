@@ -1,7 +1,6 @@
-debs/
-wheels/
+# Gros paquets téléchargés pour l'installation (re-téléchargeables, voir installation/)
+installation/cache/
 *.deb
 *.whl
 *.tar.gz
-Packages.xz
-simple_river.html
+__pycache__/

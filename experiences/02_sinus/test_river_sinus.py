@@ -1,5 +1,5 @@
 # test_river_sinus.py : le modele apprend a predire un sinus qui change de frequence
-import math, csv, time
+import math, csv, time, os
 from river import linear_model, optim, metrics, utils
 
 FS = 100            # frequence d'echantillonnage : 100 points par seconde
@@ -9,12 +9,15 @@ CHANGE = 1500       # le changement de frequence a lieu au point 1500 (t = 15 s)
 N_LAGS = 5          # le modele voit les 5 dernieres valeurs
 
 model = linear_model.LinearRegression(optimizer=optim.SGD(0.05))
-erreur = utils.Rolling(metrics.MAE(), window_size=100)  # erreur moyenne sur les 100 derniers points
+erreur = utils.Rolling(metrics.MAE, window_size=100)  # erreur moyenne sur les 100 derniers points
 historique = []
 phase = 0.0
 debut = time.time()
 
-with open("/data/resultats_sinus.csv", "w", newline="") as f:
+SORTIE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resultats", "resultats_sinus.csv")
+os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
+
+with open(SORTIE, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["t", "frequence", "vraie_valeur", "prediction", "erreur_glissante"])
     for i in range(N):
@@ -34,4 +37,4 @@ with open("/data/resultats_sinus.csv", "w", newline="") as f:
             print(f"Avant changement : erreur = {erreur.get():.4f}")
 
 print(f"Fin : erreur = {erreur.get():.4f}")
-print(f"{N} points en {time.time() - debut:.2f} s -> /data/resultats_sinus.csv")
+print(f"{N} points en {time.time() - debut:.2f} s -> {SORTIE}")
