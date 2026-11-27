@@ -18,6 +18,13 @@ for d in debs/*.deb; do
 done
 rm -rf /tmp/debx "$P/root/usr/share/doc" "$P/root/usr/share/man"
 python3 "$S/fix_execstack.py" "$P/root"
+# Bibliothèques déjà fournies par le système (souvent plus récentes) : on garde celles du système,
+# sinon LD_LIBRARY_PATH casse systemctl/ssh quand l'env est activé.
+mkdir -p "$P/libs_doublons"
+for f in "$P"/root/lib/arm-linux-gnueabihf/* "$P"/root/usr/lib/arm-linux-gnueabihf/*; do
+  [ -d "$f" ] && continue; b=$(basename "$f")
+  if [ -e "/lib/$b" ] || [ -e "/usr/lib/$b" ]; then mv "$f" "$P/libs_doublons/"; fi
+done
 
 LIBS="$P/root/lib/arm-linux-gnueabihf:$P/root/usr/lib/arm-linux-gnueabihf:$P/root/usr/lib/arm-linux-gnueabihf/openblas-pthread"
 echo "export LD_LIBRARY_PATH=$LIBS\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}" > "$P/env.sh"
