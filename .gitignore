@@ -1,0 +1,7 @@
+debs/
+wheels/
+*.deb
+*.whl
+*.tar.gz
+Packages.xz
+simple_river.html

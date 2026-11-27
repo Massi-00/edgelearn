@@ -1,0 +1,5 @@
+https://www.piwheels.org/simple/numpy/numpy-2.2.5-cp311-cp311-linux_armv7l.whl
+https://www.piwheels.org/simple/scipy/scipy-1.14.1-cp311-cp311-linux_armv7l.whl
+https://www.piwheels.org/simple/river/river-0.27.0-cp311-cp311-linux_armv7l.whl
+https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl
+https://files.pythonhosted.org/packages/9e/2b/20b4b463c3795dc390db8fa6ec2b5c3e0aea90a760f813305da4c33dd814/narwhals-2.29.0-py3-none-any.whl
