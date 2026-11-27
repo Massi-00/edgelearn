@@ -1,6 +1,6 @@
 # test_river_sinus.py : le modele apprend a predire un sinus qui change de frequence
 import math, csv, time
-from river import linear_model, optim, metrics
+from river import linear_model, optim, metrics, utils
 
 FS = 100            # frequence d'echantillonnage : 100 points par seconde
 F1, F2 = 2, 5       # frequence du sinus avant / apres le changement (Hz)
@@ -9,8 +9,7 @@ CHANGE = 1500       # le changement de frequence a lieu au point 1500 (t = 15 s)
 N_LAGS = 5          # le modele voit les 5 dernieres valeurs
 
 model = linear_model.LinearRegression(optimizer=optim.SGD(0.05))
-erreur = metrics.Rolling(metrics.MAE(), window_size=100)  # erreur moyenne sur les 100 derniers points
-
+erreur = utils.Rolling(metrics.MAE(), window_size=100)  # erreur moyenne sur les 100 derniers points
 historique = []
 phase = 0.0
 debut = time.time()
