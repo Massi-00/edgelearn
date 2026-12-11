@@ -1,0 +1,5 @@
+﻿Date : 2026-12-11 13:29
+Python 3.14.7 aarch64
+numpy 2.5.5 | scipy 1.18.1 | river 0.27.0
+Régression : MAE: 0.162596  (0.81 s pour 2000 échantillons)
+Classification Phishing : Accuracy: 89.28%  (0.98 s)

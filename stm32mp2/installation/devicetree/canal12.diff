@@ -1,0 +1,14 @@
+--- stm32mp215f-dk.dts
++++ stm32mp215f-dk-adc12.dts
+@@ -1641,6 +1641,11 @@
+ 						reg = <0x01>;
+ 						st,min-sample-time-ns = <0x64>;
+ 					};
++
++					channel@12 {
++						reg = <0x0c>;
++						st,min-sample-time-ns = <0x64>;
++					};
+ 				};
+ 			};
+ 

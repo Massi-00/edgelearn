@@ -1,0 +1,13 @@
+Carte : STM32MP215F-DK (1x Cortex-A35 @ 1,5 GHz, 1,8 Gi RAM)
+Date  : 2026-12-04, 2 lancements identiques, CPU a 1,5 GHz (governor schedutil),
+        seul processus notable en fond : netdata (~9 % CPU)
+
+Python 3.14.7 aarch64
+numpy 2.5.5 | scipy 1.18.1 | river 0.27.0
+Régression : MAE: 0.162596  (0.84 s pour 2000 échantillons)
+Classification Phishing : Accuracy: 89.28%  (1.03 s)
+
+Pour comparaison, SAMA7G54 (Python 3.11, numpy 2.2.5, scipy 1.14.1, river 0.27.0) :
+Régression : MAE 0.16, 0.42 s pour 2000 échantillons
+-> meme precision, ~2x plus lent sur la STM32 (versions Python/numpy differentes,
+   comparaison pas encore a conditions egales).

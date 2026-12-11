@@ -1,5 +1,5 @@
 # Gros paquets téléchargés pour l'installation (re-téléchargeables, voir installation/)
-installation/cache/
+sama7/installation/cache/
 *.deb
 *.whl
 *.tar.gz

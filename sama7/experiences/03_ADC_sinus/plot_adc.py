@@ -1,8 +1,10 @@
 import csv
 import matplotlib.pyplot as plt
+import os
+here = os.path.dirname(os.path.abspath(__file__))   # dossier de ce script
 
 t, v = [], []
-with open("experiences/03_ADC_sinus/resultats/adc.csv") as f:
+with open(os.path.join(here, "resultats", "adc.csv")) as f:
     for ligne in csv.DictReader(f):
         t.append(float(ligne["t"]))
         v.append(float(ligne["volt"]))
@@ -15,5 +17,5 @@ plt.xlabel("Temps [s]")
 plt.ylabel("Tension [V]")
 plt.title("Sinus GF lu par l'ADC (AN mikroBUS1, AD14)")
 plt.grid(True)
-plt.savefig("experiences/03_ADC_sinus/resultats/plot_adc.png", dpi=150)
+plt.savefig(os.path.join(here, "resultats", "plot_adc.png"), dpi=150)
 plt.show()

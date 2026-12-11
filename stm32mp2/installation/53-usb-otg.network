@@ -1,0 +1,19 @@
+# Copie de /etc/systemd/network/53-usb-otg.network sur la carte.
+# = fichier d'origine de ST (/lib/systemd/network/53-usb-otg.network)
+#   + les 2 lignes "Address=192.168.137.2/24" et "Gateway=192.168.137.1"
+#   pour avoir internet via le partage de connexion (ICS) Windows.
+[Match]
+Name=usb0
+Type=gadget
+
+[Network]
+Address=192.168.7.1/24
+Address=192.168.137.2/24
+Gateway=192.168.137.1
+DHCPServer=yes
+KeepConfiguration=yes
+
+[DHCPServer]
+ServerAddress=192.168.7.1/24
+EmitTimezone=no
+EmitRouter=no

@@ -1,9 +1,11 @@
 import csv
 import matplotlib.pyplot as plt
+import os
+here = os.path.dirname(os.path.abspath(__file__))   # dossier de ce script
 
 t, v, tp, p, el, tc = [], [], [], [], [], []
 ta, va, tad, vad = [], [], [], []
-with open("experiences/03_ADC_sinus/resultats/river_anomalie.csv") as f:
+with open(os.path.join(here, "resultats", "river_anomalie.csv")) as f:
     for l in csv.DictReader(f):
         ti, vi = float(l["t"]), float(l["volt"])
         t.append(ti); v.append(vi)
@@ -26,5 +28,5 @@ for x in tc:
 a1.set_ylabel("Tension [V]"); a1.legend(loc="upper right"); a1.grid(True)
 a2.set_ylabel("Erreur lissée [V]"); a2.set_xlabel("Temps [s]"); a2.legend(); a2.grid(True)
 fig.suptitle("Anomalie (rouge), adaptation (orange), changement de régime ADWIN (violet)")
-plt.savefig("experiences/03_ADC_sinus/resultats/plot_river_anomalie.png", dpi=150)
+plt.savefig(os.path.join(here, "resultats", "plot_river_anomalie.png"), dpi=150)
 plt.show()
